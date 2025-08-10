@@ -1,0 +1,15 @@
+%%writefile templates/home.html
+<!doctype html>
+<html>
+  <head><title>CKD Predictor</title></head>
+  <body>
+    <h2>Chronic Kidney Disease Predictor</h2>
+    <form action="/predict" method="post">
+      {% for f in features %}
+        <label>{{ f|replace('_',' ').upper() }}:</label>
+        <input type="number" name="{{ f }}" step="any" required><br><br>
+      {% endfor %}
+      <input type="submit" value="Predict">
+    </form>
+  </body>
+</html>

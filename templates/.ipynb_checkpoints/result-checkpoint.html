@@ -1,0 +1,13 @@
+%%writefile templates/result.html
+<!doctype html>
+<html>
+  <head><title>Result</title></head>
+  <body>
+    <h2>Prediction Result</h2>
+    <p>{{ prediction }}</p>
+    {% if probability is defined and probability %}
+      <p>Confidence: {{ (probability * 100) | round(2) }}%</p>
+    {% endif %}
+    <a href="/">Back</a>
+  </body>
+</html>
